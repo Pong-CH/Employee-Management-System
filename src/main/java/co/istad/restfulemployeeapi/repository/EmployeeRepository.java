@@ -20,6 +20,8 @@ import java.util.Optional;
 
 public interface EmployeeRepository extends JpaRepository<Employee, String> {
 
+    Page<Employee> findActiveHighEarners(BigDecimal salary, Pageable pageable);
+
     boolean existsByEmail(String email);
 
     List<Employee> findBySalaryGreaterThan(BigDecimal salary);

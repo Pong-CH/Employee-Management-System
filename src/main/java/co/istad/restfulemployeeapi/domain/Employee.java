@@ -9,17 +9,28 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 @Getter
 @Setter
 @NoArgsConstructor
 @Entity
 @Table(name = "employees")
+@NamedQuery(
+        name = "Employee.findActiveHighEarners",
+        query = """
+                select  e from  Employee e 
+                where e.isActive = true 
+                and e.salary > : salary
+                """
+)
 public class Employee {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
+
+    private String profileUrl;
 
     @Column(nullable = false, length = 100)
     private String name;
@@ -35,6 +46,9 @@ public class Employee {
 
     private Boolean isActive;
 
+    private String thumbnail;
+
+    private List<String> images;
     @ManyToOne
     @JoinColumn(
             name = "department_id",
